@@ -54,6 +54,31 @@ jobs:
           name: windows-linux
           path: dist/*
 
+  # The Windows installer needs Inno Setup, which only runs on Windows.
+  installer:
+    needs: [version, windows-linux]
+    runs-on: windows-latest
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          ref: ${{ needs.version.outputs.tag }}
+      - uses: actions/download-artifact@v4
+        with:
+          name: windows-linux
+          path: dist
+      - name: Build FerrySetup.exe
+        shell: pwsh
+        run: |
+          $iscc = "${env:ProgramFiles(x86)}\Inno Setup 6\ISCC.exe"
+          if (-not (Test-Path $iscc)) { choco install innosetup -y --no-progress; if ($LASTEXITCODE) { exit 1 } }
+          $version = "${{ needs.version.outputs.tag }}".TrimStart("v")
+          & $iscc "/DAppVersion=$version" packaging\ferry.iss
+          if ($LASTEXITCODE) { exit 1 }
+      - uses: actions/upload-artifact@v4
+        with:
+          name: installer
+          path: dist/FerrySetup.exe
+
   mac:
     needs: version
     if: needs.version.outputs.tag != ''
@@ -74,7 +99,7 @@ jobs:
           path: dist/*
 
   publish:
-    needs: [version, windows-linux, mac]
+    needs: [version, windows-linux, installer, mac]
     runs-on: ubuntu-latest
     steps:
       - uses: actions/checkout@v4

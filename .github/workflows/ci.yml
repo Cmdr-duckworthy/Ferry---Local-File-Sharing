@@ -18,3 +18,14 @@ jobs:
           go-version-file: go.mod
       - run: go vet ./...
       - run: go test ./...
+      # Make sure the installer script still builds, so a release never fails on it.
+      - name: Build the Windows installer
+        if: runner.os == 'Windows'
+        shell: pwsh
+        run: |
+          go build -o dist/ferry-windows-x64.exe .
+          Copy-Item dist/ferry-windows-x64.exe dist/ferry-windows-arm64.exe
+          $iscc = "${env:ProgramFiles(x86)}\Inno Setup 6\ISCC.exe"
+          if (-not (Test-Path $iscc)) { choco install innosetup -y --no-progress; if ($LASTEXITCODE) { exit 1 } }
+          & $iscc /DAppVersion=0.0.0 packaging\ferry.iss
+          if ($LASTEXITCODE) { exit 1 }

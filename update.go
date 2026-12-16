@@ -184,6 +184,9 @@ func (a *app) checkForUpdate() {
 		return
 	}
 	want := assetFor(runtime.GOOS, runtime.GOARCH)
+	if installed() {
+		want = setupAsset
+	}
 	url, sumsURL := "", ""
 	for _, as := range rel.Assets {
 		if !strings.HasPrefix(as.URL, downloadPfx) {
@@ -428,6 +431,9 @@ func writeZipFile(f *zip.File, target string) error {
 // if it can. Checking first means people get a clear reason instead of an
 // update that downloads and then fails to install.
 func selfUpdateProblem() string {
+	if installed() {
+		return "" // the installer updates it, asking for permission if it needs to
+	}
 	self, err := os.Executable()
 	if err == nil {
 		self, err = filepath.EvalSymlinks(self)
@@ -487,7 +493,9 @@ func (a *app) installUpdate() (string, error) {
 	}
 
 	target := self
-	if runtime.GOOS == "darwin" {
+	if installed() {
+		target = st.path // the installer, started once Ferry has closed
+	} else if runtime.GOOS == "darwin" {
 		bundle, why := macBundle(self)
 		if why != "" {
 			return "", errors.New(why)
@@ -606,10 +614,32 @@ func cleanupUpdateLeftovers() {
 	}
 }
 
-// startProgram opens a new copy of Ferry after this one has closed.
+// setupAsset is the Windows installer. A copy of Ferry that was installed
+// with it updates by running the new one quietly: it replaces Ferry, keeps
+// the Apps list and shortcuts right, and opens Ferry again when it is done.
+const setupAsset = "FerrySetup.exe"
+
+// installed says whether this copy of Ferry came from the Windows installer,
+// which puts its uninstaller next to Ferry.exe.
+func installed() bool {
+	if runtime.GOOS != "windows" {
+		return false
+	}
+	self, err := os.Executable()
+	if err != nil {
+		return false
+	}
+	_, err = os.Stat(filepath.Join(filepath.Dir(self), "unins000.exe"))
+	return err == nil
+}
+
+// startProgram opens a new copy of Ferry after this one has closed, or runs
+// the downloaded installer, which opens Ferry again itself.
 func startProgram(target string) {
 	cmd := exec.Command(target)
-	if runtime.GOOS == "darwin" {
+	if filepath.Base(target) == setupAsset {
+		cmd = exec.Command(target, "/VERYSILENT", "/SUPPRESSMSGBOXES", "/NORESTART", "/CLOSEAPPLICATIONS")
+	} else if runtime.GOOS == "darwin" {
 		cmd = macRelaunch(target, os.Getpid())
 	}
 	hideWindow(cmd)

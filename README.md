@@ -12,12 +12,16 @@ Grab the latest version from the [Releases page](../../releases/latest).
 
 | Computer | File |
 | --- | --- |
-| Windows | `ferry-windows-x64.exe` (or `ferry-windows-arm64.exe` for ARM laptops, like Snapdragon ones) |
+| Windows | `FerrySetup.exe` (the installer, works on ARM laptops too) |
 | Mac (Apple Silicon or Intel) | `ferry-mac.dmg` |
 
-### Opening it the first time on Windows
+### Installing it on Windows
 
-Windows will say **"Windows protected your PC"**, because I don't pay for a code signing certificate. Click **More info**, then **Run anyway**.
+Run `FerrySetup.exe`. Windows will say **"Windows protected your PC"**, because I don't pay for a code signing certificate. Click **More info**, then **Run anyway**.
+
+It installs just for you, so it doesn't ask for an administrator password. You can pick the folder (it suggests `AppData\Local\Programs\Ferry`) and whether you want a desktop shortcut. Ferry then shows up in the Start menu. To remove it, go to **Settings > Apps > Installed apps**, find Ferry and choose **Uninstall**. That also removes the right-click entry and the sign-in setting, but keeps your settings folder (see [Where it keeps things](#where-it-keeps-things)).
+
+If you'd rather not install anything, download `ferry-windows-x64.exe` (or `ferry-windows-arm64.exe` for ARM laptops, like Snapdragon ones) and double-click it. It runs from wherever you put it and updates itself the same way.
 
 When you start sharing, Windows asks if Ferry can use the network. Pick **Allow** (private networks), otherwise other devices can't reach it.
 
@@ -94,7 +98,7 @@ When Ferry's window is closed or behind other windows, it tells you in a notific
 
 ### Updates
 
-Each time Ferry opens, it checks GitHub for a newer release. If there is one, it downloads it in the background and a banner across the top of the window says it's ready. Click **Restart to update** when it suits you. Ferry restarts on the new version, and your settings are kept. Sharing stops during the restart, so you'll need to start it again. If the check can't reach GitHub, Ferry just tries again next time. Before installing, Ferry checks the download against the checksum published with the release, and throws it away if it doesn't match.
+Each time Ferry opens, it checks GitHub for a newer release. If there is one, it downloads it in the background and a banner across the top of the window says it's ready. Click **Restart to update** when it suits you. If you installed Ferry with `FerrySetup.exe`, the new installer runs quietly in the background and opens Ferry again when it's done. Ferry restarts on the new version, and your settings are kept. Sharing stops during the restart, so you'll need to start it again. If the check can't reach GitHub, Ferry just tries again next time. Before installing, Ferry checks the download against the checksum published with the release, and throws it away if it doesn't match.
 
 ## Keeping it safe
 

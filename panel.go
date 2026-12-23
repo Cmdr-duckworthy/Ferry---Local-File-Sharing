@@ -418,7 +418,7 @@ dialog h3{margin:0 0 10px;font-size:16px}
 <div class="section">{{t "Activity"}}</div>
 <div class="logbox"><table class="log"><tbody id="all-log"></tbody></table></div>
 <div class="section">{{t "About"}}</div>
-<p class="hint">{{t "Ferry keeps its settings on this computer only."}} <a href="https://github.com/S1xinch/Ferry---Local-File-Sharing/releases" target="_blank" rel="noopener">{{t "See what changed in each version"}}</a>. {{t "Something not working, or an idea?"}} <a href="https://github.com/S1xinch/Ferry---Local-File-Sharing/issues/new/choose" target="_blank" rel="noopener">{{t "Tell me on GitHub"}}</a>.</p>
+<p class="hint">{{t "Ferry keeps its settings on this computer only."}} <a href="https://github.com/Cmdr-duckworthy/Ferry---Local-File-Sharing/releases" target="_blank" rel="noopener">{{t "See what changed in each version"}}</a>. {{t "Something not working, or an idea?"}} <a href="https://github.com/Cmdr-duckworthy/Ferry---Local-File-Sharing/issues/new/choose" target="_blank" rel="noopener">{{t "Tell me on GitHub"}}</a>.</p>
 <div style="display:flex;gap:8px;align-items:center"><span class="grow hint" style="margin:0">{{t "Reporting a problem? Copy the details and paste them into your message. Login codes and your user folder name are left out."}}</span><button type="button" class="small" id="copy-details">{{t "Copy details"}}</button></div>
 <div class="dlg-btns"><button type="button" class="danger" id="quit">{{t "Quit Ferry"}}</button><span class="grow"></span><button class="primary" value="done">{{t "Done"}}</button></div>
 </form></dialog>

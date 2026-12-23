@@ -1,4 +1,4 @@
-module github.com/S1xinch/Ferry---Local-File-Sharing
+module github.com/Cmdr-duckworthy/Ferry---Local-File-Sharing
 
 go 1.24.7
 

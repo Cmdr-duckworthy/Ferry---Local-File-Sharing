@@ -20,7 +20,7 @@ import (
 )
 
 const (
-	repoName    = "S1xinch/Ferry---Local-File-Sharing"
+	repoName    = "Cmdr-duckworthy/Ferry---Local-File-Sharing"
 	latestAPI   = "https://api.github.com/repos/" + repoName + "/releases/latest"
 	downloadPfx = "https://github.com/" + repoName + "/releases/download/"
 	maxDownload = 300 << 20 // no Ferry download is anywhere near this

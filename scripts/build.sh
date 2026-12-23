@@ -27,7 +27,7 @@ for target in $TARGETS; do
 		"$WINRES" simply --icon packaging/icons/icon.png --manifest gui \
 			--product-name Ferry --file-description "Ferry" \
 			--product-version "$NUM" --file-version "$NUM" \
-			--original-filename ferry.exe --copyright "S1xinch" --arch amd64,arm64
+			--original-filename ferry.exe --copyright "Cmdr-duckworthy" --arch amd64,arm64
 		# -H windowsgui: no black console window when double-clicked
 		build windows amd64 dist/ferry-windows-x64.exe "-H windowsgui"
 		build windows arm64 dist/ferry-windows-arm64.exe "-H windowsgui"

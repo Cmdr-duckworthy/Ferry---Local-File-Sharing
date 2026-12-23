@@ -1,6 +1,6 @@
 # Ferry
 
-A small Go app that shares a folder or a local website from one computer to any other device's browser (same Wi-Fi, or anywhere via a Cloudflare tunnel), keeps a folder in sync from another Ferry computer, and transfers files with FTP/FTPS/SFTP servers. One binary, no account, Windows and Mac first (Linux builds too). Owner: S1xinch.
+A small Go app that shares a folder or a local website from one computer to any other device's browser (same Wi-Fi, or anywhere via a Cloudflare tunnel), keeps a folder in sync from another Ferry computer, and transfers files with FTP/FTPS/SFTP servers. One binary, no account, Windows and Mac first (Linux builds too). Owner: Cmdr-duckworthy.
 
 ## Commands
 
